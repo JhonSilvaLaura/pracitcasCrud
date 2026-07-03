@@ -1,0 +1,102 @@
+<div class="container">
+
+
+  <div class="formulario">
+    <h2>
+      {{ editing ? "Actualizar empleado" : "Agregar nuevo empleado" }}
+    </h2>
+
+    <div>
+      <label>Nombre</label>
+      <input type="text" name="firstName" [(ngModel)]="formEmployees.firstName">
+    </div>
+    <div>
+      <label>Apellido</label>
+      <input type="text" name="lastName" [(ngModel)]="formEmployees.lastName">
+    </div>
+    <div>
+      <label>Correo</label>
+      <input type="text" name="email" [(ngModel)]="formEmployees.email">
+    </div>
+    <div>
+      <label>Telefono</label>
+      <input type="text" name="phone" [(ngModel)]="formEmployees.phone">
+    </div>
+    <div>
+      <label>Posicion</label>
+      <input type="text" name="position" [(ngModel)]="formEmployees.position">
+    </div>
+    <div>
+      <label>Salario</label>
+      <input type="number" name="salary" [(ngModel)]="formEmployees.salary">
+    </div>
+    <div>
+      <label>Fecha de Contratacion</label>
+      <input type="date" name="hireDate" [(ngModel)]="formEmployees.hireDate">
+    </div>
+    <div>
+      <label>Departamento</label>
+      <input type="text" name="department" [(ngModel)]="formEmployees.department">
+    </div>
+
+    <div>
+      <button (click)="save()" >{{ editing ? "Actualizar" : "Agregar" }}</button>
+      <button *ngIf="editing" (click)="cleanForm()">cancelar</button>
+    </div>
+
+  </div>
+
+
+  <div class="container-table">
+    <div class="vacio" *ngIf="empl().length == 0">No hay empleados</div>
+    <div class="table"*ngIf="empl().length > 0">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>correo</th>
+            <th>telefono</th>
+            <th>Posicion</th>
+            <th>Salario</th>
+            <th>Contratacion</th>
+            <th>Departamento</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of empl()">
+            <td>{{ item.firstName }}</td>
+            <td>{{ item.lastName }}</td>
+            <td>{{ item.email }}</td>
+            <td>{{ item.phone }}</td>
+            <td>{{ item.position }}</td>
+            <td>{{ item.salary }}</td>
+            <td>{{ item.hireDate }}</td>
+            <td>{{ item.department }}</td>
+            <td>{{ item.active ? "Activo" : "Inactivo" }}</td>
+            <td>
+              <button (click)="edit(item)">Editar</button>
+              <button *ngIf="item.active == false" (click)="restoreLogically(item.id!)">Activar</button>
+              <button *ngIf="item.active == true" (click)="removeLogically(item.id!)">Inactivar</button>
+              <button (click)="delete(item.id!)">Eliminar</button>
+            </td>
+          </tr>
+        </tbody>
+
+      </table>
+
+
+
+    </div>
+  </div>
+
+
+
+
+
+
+</div>

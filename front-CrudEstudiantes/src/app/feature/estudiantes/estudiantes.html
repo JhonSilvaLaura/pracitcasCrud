@@ -1,0 +1,52 @@
+<div class="container">
+  <div class="formulario">
+    <div>
+      <label for="">name</label>
+      <input type="text" name="nombre" [(ngModel)]="estudianteForm.name">
+    </div>
+    <div>
+      <label for="">lastName</label>
+      <input type="text" name="apellido" [(ngModel)]="estudianteForm.lastName">
+    </div>
+    <div>
+      <label for="">email</label>
+      <input type="text" name="correo" [(ngModel)]="estudianteForm.email">
+    </div>
+    <div>
+      <button (click)="save()">{{isEditing ? "Actualizar" : "Agregar"}}</button>
+      @if (isEditing) {
+        <button (click)="limpiar">limpiar</button>
+      }
+    </div>
+  </div>
+  <div>
+    <div *ngIf="estudiante().length == 0">No hay estudiantes</div>
+  </div>
+  <div class="tabla" *ngIf="estudiante().length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>Correo</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of estudiante()">
+          <td>{{ item.name }}</td>
+          <td>{{ item.lastName }}</td>
+          <td>{{ item.email }}</td>
+          <td>{{ item.status ? "Inactivo" : "Activo" }}</td>
+          <td>
+            <button (click)="changeStatus(item.id!)">Cambiar</button>
+            <button (click)="edit(item)">Editar</button>
+            <button (click)="delete(item.id!)">Eliminar</button>
+
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

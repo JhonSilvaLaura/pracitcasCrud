@@ -1,0 +1,119 @@
+<div class="container">
+
+  <!-- 
+  export interface CursosInterface{
+
+  id?: String,
+  nombre: String,
+  categoria: String,
+  instructor: String,
+  duracion: Number,
+  modalidad: String,
+  precio: Number,
+  nivel: String,
+  idioma: String,
+  certificado?: Boolean
+
+}
+
+  -->
+
+  <div class="card for-card">
+
+    <h2>{{ isEditing ? "Editar Curso" : "Nuevo Curso" }}</h2>
+
+    <div class="form-group">
+      <label>Nombre:</label>
+      <input type="text" [(ngModel)]="formCurso.nombre" placeholder="Nombre del curso">
+    </div>
+
+    <div class="form-group">
+      <label>Categoria:</label>
+      <input type="text" [(ngModel)]="formCurso.categoria" placeholder="Categoria del curso">
+    </div>
+
+    <div class="form-group">
+      <label>Instructor:</label>
+      <input type="text" [(ngModel)]="formCurso.instructor" placeholder="Instructor del curso">
+    </div>
+
+    <div class="form-group">
+      <label>Duracion (horas):</label>
+      <input type="number" [(ngModel)]="formCurso.duracion" placeholder="Duracion del curso">
+    </div>
+
+    <div class="form-group">
+      <label>Modalidad:</label>
+      <input type="text" [(ngModel)]="formCurso.modalidad" placeholder="Modalidad del curso">
+    </div>
+
+    <div class="form-group">
+      <label>Precio:</label>
+      <input type="number" [(ngModel)]="formCurso.precio" placeholder="Precio del curso">
+    </div>
+
+    <div class="form-group">
+      <label>Nivel:</label>
+      <input type="text" [(ngModel)]="formCurso.nivel" placeholder="Nivel del curso">
+    </div>
+
+    <div class="form-group">
+      <label>Idioma:</label>
+      <input type="text" [(ngModel)]="formCurso.idioma" placeholder="Idioma del curso">
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" (click)="save()">
+        {{ isEditing ? "Actualizar" : "Guardar" }}
+      </button>
+      @if(isEditing){
+        <button class="btn btn-secondary" (click)="cleanForm()">Limpiar</button>
+      }
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Listar Cursos</h2>
+
+    @if (cursos().length == 0) {
+      <div class="empty-state">No hay cursos disponibles</div>
+    }
+
+    <table *ngIf="cursos().length > 0">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Categoria</th>
+          <th>Instructor</th>
+          <th>Duracion</th>
+          <th>Modalidad</th>
+          <th>Precio</th>
+          <th>Nivel</th>
+          <th>Idioma</th>
+          <th>Certificado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let curso of cursos()">
+          <td>{{ curso.nombre }}</td>
+          <td>{{ curso.categoria }}</td>
+          <td>{{ curso.instructor }}</td>
+          <td>{{ curso.duracion }}</td>
+          <td>{{ curso.modalidad }}</td>
+          <td>{{ curso.precio }}</td>
+          <td>{{ curso.nivel }}</td>
+          <td>{{ curso.idioma }}</td>
+          <td>{{ curso.certificado ? "Sí" : "No" }}</td>
+          <td class="actions">
+            <button class="btn btn-sm btn-warning" (click)="edit(curso)">Editar</button>
+            <button class="btn btn-sm btn-danger" (click)="removeLogically(curso.id!)" *ngIf="curso.certificado">EliLogi</button>
+            <button class="btn btn-sm btn-danger" (click)="restoreLogically(curso.id!)" *ngIf="!curso.certificado">Restaurar</button>
+            <button class="btn btn-sm btn-danger" (click)="delete(curso.id!)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
