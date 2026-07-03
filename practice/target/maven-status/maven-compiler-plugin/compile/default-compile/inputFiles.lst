@@ -1,0 +1,7 @@
+/mnt/c/Users/USER/Documents/practice/src/main/java/com/example/practice/PracticeApplication.java
+/mnt/c/Users/USER/Documents/practice/src/main/java/com/example/practice/model/Product.java
+/mnt/c/Users/USER/Documents/practice/src/main/java/com/example/practice/repository/repositoryProduct.java
+/mnt/c/Users/USER/Documents/practice/src/main/java/com/example/practice/service/IProduct.java
+/mnt/c/Users/USER/Documents/practice/src/main/java/com/example/practice/service/impl/ImplProduct.java
+/mnt/c/Users/USER/Documents/practice/src/main/java/com/example/practice/web/handler/ProductHandler.java
+/mnt/c/Users/USER/Documents/practice/src/main/java/com/example/practice/web/router/ProductRouter.java

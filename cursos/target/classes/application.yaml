@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: cursos
+
+  mongodb:
+    database: practice
+    uri: mongodb+srv://jhonsilvalaura_fitGym:jhonbrayansilva@fitgym.61rdimv.mongodb.net/?appName=FitGym

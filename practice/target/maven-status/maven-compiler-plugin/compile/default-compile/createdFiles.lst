@@ -1,0 +1,5 @@
+com/example/practice/model/Product.class
+com/example/practice/service/IProduct.class
+com/example/practice/PracticeApplication.class
+com/example/practice/repository/repositoryProduct.class
+com/example/practice/service/impl/ImplProduct.class
