@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: videojuegos
+  mongodb:
+    uri: mongodb+srv://jhonsilvalaura_fitGym:jhonbrayansilva@fitgym.61rdimv.mongodb.net/?appName=FitGym
+    database: practice
